@@ -1,0 +1,112 @@
+a{% extends 'base.html' %}
+
+{% block head %}
+<title>Home</title>
+
+{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white shadow-md rounded-lg p-6">
+    <h2 class="text-2xl font-semibold text-center mb-6">Upload a Study Resource</h2>
+
+    <form id="uploadForm" action="{{url_for('resource_upload')}}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <!-- Title -->
+        <div>
+            <label class="block text-gray-700 font-medium mb-2">Title</label>
+            <input type="text" name="title" required 
+                class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <!-- Description -->
+        <div>
+            <label class="block text-gray-700 font-medium mb-2">Description</label>
+            <textarea name="description" rows="3" required 
+                class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <!-- Link -->
+        <div>
+            <label class="block text-gray-700 font-medium mb-2">Resource Link</label>
+            <input type="url" name="link" required 
+                class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <!-- Image Upload -->
+        <div>
+            <label class="block text-gray-700 font-medium mb-2">Upload Image</label>
+            <input type="file" name="image" id="imageUpload" accept="image/*" required 
+                class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" onchange="previewFile()">
+
+            <!-- Preview Box -->
+            <div id="previewBox" class="hidden mt-4 p-3 border rounded-lg bg-gray-100">
+                <p class="text-gray-700 text-sm" id="fileName"></p>
+                <img id="previewImage" class="w-full h-40 object-cover rounded-lg mt-2 hidden">
+            </div>
+        </div>
+
+        <!-- Category -->
+        <div>
+            <label class="block text-gray-700 font-medium mb-2">Category</label>
+            <select name="category" required 
+                class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="Programming">Programming</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="AI">Artificial Intelligence</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Business">Business</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+            </select>
+        </div>
+
+        <!-- Type (Free/Paid) -->
+        <div>
+            <label class="block text-gray-700 font-medium mb-2">Type</label>
+            <div class="flex space-x-4">
+                <label class="flex items-center">
+                    <input type="radio" name="type" value="Free" required class="mr-2"> Free
+                </label>
+                <label class="flex items-center">
+                    <input type="radio" name="type" value="Paid" required class="mr-2"> Paid
+                </label>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" 
+            class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+            Upload Resource
+        </button>
+    </form>
+</div>
+<script>
+    function previewFile() {
+        const fileInput = document.getElementById('imageUpload');
+        const previewBox = document.getElementById('previewBox');
+        const fileName = document.getElementById('fileName');
+        const previewImage = document.getElementById('previewImage');
+        
+        const file = fileInput.files[0];
+        
+        if (file) {
+            fileName.textContent = `Selected File: ${file.name}`;
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                previewImage.src = e.target.result;
+                previewImage.classList.remove('hidden');
+            };
+            
+            reader.readAsDataURL(file);
+            previewBox.classList.remove('hidden');
+        } else {
+            previewBox.classList.add('hidden');
+            previewImage.classList.add('hidden');
+        }
+    }
+    
+</script>
+
+
+{% endblock %}

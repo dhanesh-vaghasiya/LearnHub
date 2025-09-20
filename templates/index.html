@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block head %}
+    <title>Home</title>
+{% endblock %}
+
+{% block content %}
+<!-- 🌟 Hero Section -->
+<header class="bg-blue-100 text-center py-16">
+    <h2 class="text-4xl font-bold text-blue-700">Find the Best Study Resources</h2>
+    <p class="text-gray-600 mt-3">Explore curated learning materials for programming, math, science, and more.</p>
+    <a href="#resources"
+        class="mt-6 inline-block bg-blue-600 text-white px-6 py-3 rounded-lg shadow-md hover:bg-blue-700">
+        Browse Resources
+    </a>
+</header>
+    {% include 'resources_view.html' %}
+    
+{% endblock %}
+
